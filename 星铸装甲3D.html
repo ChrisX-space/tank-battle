@@ -1,9 +1,9 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#162622"><title>星铸装甲 3D · 像素坦克战役</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#162622"><title>星铸装甲 3D · 钢铁博弈战役</title>
 <style>
 :root{--paper:#e8e6d4;--mint:#9ed9bb;--gold:#ffcc69;--edge:#45564c;--dark:#13251f}*{box-sizing:border-box}body{margin:0;background:#101c18;color:var(--paper);font:15px system-ui,"PingFang SC",sans-serif}main{max-width:1150px;margin:auto;padding:22px 20px}header,.row,.actions,nav,.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:19px}.brand{display:flex;align-items:center;gap:11px;font-size:24px;font-weight:900;letter-spacing:.09em}.brand i{color:#18281e;background:var(--gold);font:900 24px monospace;padding:4px 9px;clip-path:polygon(12% 0,100% 0,100% 80%,86% 100%,0 100%,0 20%)}small,.muted{color:#a5b4a5}.mono,.status{font-family:ui-monospace,monospace}button,select{border:1px solid var(--edge);background:#25392f;color:var(--paper);padding:9px 13px;font:inherit;cursor:pointer;border-radius:3px}button:hover:not(:disabled),select:hover{border-color:#c3ccaa;background:#344a3b}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}.cta,.cta:hover:not(:disabled){background:var(--gold);color:#222c21;font-weight:800;border-color:#ffdc8c}.status{color:var(--mint);gap:18px}.bay{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);border:1px solid var(--edge);background:#1d3028}.display{position:relative;min-width:0;background:#283d30;border-right:1px solid var(--edge)}canvas{display:block;image-rendering:pixelated;width:100%}.display canvas{height:100%;min-height:270px;object-fit:cover}.caption{position:absolute;top:15px;left:18px;font:12px monospace;color:#c6d2ac;letter-spacing:.12em}.spec{padding:20px}.spec h1{font:800 clamp(30px,4vw,49px) system-ui;margin:0}.sub{color:#c3d0bd;min-height:2.7em}.meter{display:grid;grid-template-columns:42px 1fr 35px;gap:12px;align-items:center;margin:8px 0;font-size:13px}.track{background:#37483c;height:6px}.fill{background:#b8c99e;height:100%}.garageGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.section{background:#192b23;border:1px solid var(--edge);padding:16px}h2{font-size:17px;letter-spacing:.05em;margin:0 0 13px}.vehicles,.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.vehicles button,.mods button{padding:8px 4px;font-size:13px}.vehicles .active{border-color:var(--gold);color:var(--gold)}select{max-width:100%;width:100%;margin-bottom:5px}#missionText,#record{margin:7px 0;color:#bdcabc;font-size:13px}#notice{min-height:1.4em;color:var(--gold)}@media(min-width:760px){#battle{width:min(100%,max(690px,calc((100vh - 240px)*1.7143)));margin:auto}}.stage{position:relative;border:1px solid var(--edge);overflow:hidden;background:#233d35}#field{touch-action:none;cursor:crosshair}.bar{justify-content:space-between;background:#1c3026;padding:10px}.hud{font-weight:bold;color:var(--mint)}.event{min-height:1.5em;margin:8px 0;color:var(--gold)}.overlay{position:absolute;inset:0;background:#101e19dc;display:grid;place-items:center;text-align:center;padding:16px}.overlay h2{font-size:32px;margin:0}.overlay p{white-space:pre-line;color:#cbdbc6}.overlay .actions{justify-content:center}[hidden]{display:none!important}.touch{display:none}.touch button{touch-action:none;user-select:none}.notes{margin:10px 0;color:#b6c4b5;font-size:13px}.bottom{justify-content:space-between}.ops{display:flex;flex-wrap:wrap;gap:6px}@media(pointer:coarse){.touch{display:flex;gap:6px;justify-content:center;margin-top:7px}}@media(max-width:720px){main{padding:10px}.bay,.garageGrid{grid-template-columns:1fr}.display canvas{min-height:130px;max-height:200px}.spec{padding:12px}.garageGrid{gap:8px;margin-top:8px}.sub{min-height:0}.bar{font-size:12px;gap:4px}.brand{font-size:20px}.overlay h2{font-size:22px}.overlay p{margin:5px}.touch button{padding:10px}.actions{gap:5px}}
-#battle:has(#steelTools:not([hidden])) .ops,#battle:has(#steelTools:not([hidden])) .notes{display:none}progress{width:72px;accent-color:#e8c278}</style><main><header><div class="brand"><i>✦</i> 星铸装甲 3D</div><div class="status"><span id="wallet"></span><select id="quality" aria-label="画质" style="width:auto;margin:0"><option>低</option><option>中</option><option selected>高</option><option>极高</option></select><label><input type="checkbox" id="bloom"> 辉光</label><button id="sound">音效 关</button></div></header>
-<section id="garage"><div class="bay"><div class="display"><canvas id="hangar" width="440" height="210"></canvas><span class="caption">STARFORGE / MOTOR POOL</span></div><div class="spec"><small id="role"></small><h1 id="model"></h1><p class="sub" id="intro"></p><div id="meters"></div><p id="skill" class="muted"></p></div></div><div class="garageGrid"><div class="section"><h2>车库与研发</h2><div id="vehicles" class="vehicles"></div><p><b>共用改装</b> <small>每项三级，全车生效</small></p><div id="mods" class="mods"></div></div><div class="section"><h2>战役调度</h2><select id="mission" aria-label="选择任务"></select><p id="missionText"></p><p id="record"></p><div class="actions"><button class="cta" id="trial">钢铁博弈 · 试驾所选车型</button><button id="deploy" class="cta">出动车组 ▸</button><button id="resume" hidden>继续未完战斗</button></div></div></div><section id="transfer" class="section"><h2>跨设备接力</h2><div class="actions"><button id="exportSave">导出进度文件</button><button id="importSave">导入进度文件</button><input id="pickSave" hidden type="file" accept=".json,application/json"></div><small>换设备前导出，在另一台设备的车库导入。文件包含未完成的战斗。</small></section><p id="notice"></p></section>
-<section id="battle" hidden><div class="bar row"><b id="sector"></b><span id="teams" class="hud"></span><span id="timer" class="mono"></span><button id="view">V　切换视角</button><button id="pause">暂停</button></div><div class="stage"><canvas id="field" style="width:100%;aspect-ratio:12/7" width="768" height="448" aria-label="三维像素战场，蓝绿为友方，橙红为对方"></canvas><canvas id="overlay3" width="768" height="448" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div id="veil" class="overlay" hidden><div><h2 id="vt"></h2><p id="vb"></p><div id="options" class="actions"></div></div></div></div><div id="steelTools" hidden><label>主炮 <progress id="loadbar" max="1"></progress></label> <label>星核 <progress id="chargebar" max="1"></progress></label> <button id="coreBtn"></button> <label><input id="assist" type="checkbox">普通弹辅助瞄准</label> <small>方向键驾驶 · J/L 转炮塔 · I/K 俯仰 · 空格单发</small></div><div class="row bottom"><div><p id="feed" class="event"></p><b id="vitals"></b></div><div class="ops"><button id="ability"></button><button id="order"></button></div></div><div class="touch"><button data-key="a">←</button><button data-key="w">↑</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key=" ">自动瞄准开火</button></div><p class="notes">W/S 前进倒车 · A/D 转向 · V 切换视角 · 按住画面开火，横拖转炮塔 · 空格自动瞄准开火 · E 车型技能 · Q 切换队友指令 · P 暂停</p></section></main><script>/* The MIT License
+#battle:has(#steelTools:not([hidden])) .ops,#battle:has(#steelTools:not([hidden])) .notes{display:none}progress{width:72px;accent-color:#e8c278}#battle.campaign:has(#steelTools:not([hidden])) .ops{display:flex}</style><main><header><div class="brand"><i>✦</i> 星铸装甲 · 钢铁博弈</div><div class="status"><span id="wallet"></span><select id="quality" aria-label="画质" style="width:auto;margin:0"><option>低</option><option>中</option><option selected>高</option><option>极高</option></select><label><input type="checkbox" id="bloom"> 辉光</label><button id="sound">音效 关</button></div></header>
+<section id="garage"><div class="bay"><div class="display"><canvas id="hangar" width="440" height="210"></canvas><span class="caption">STARFORGE / MOTOR POOL</span></div><div class="spec"><small id="role"></small><h1 id="model"></h1><p class="sub" id="intro"></p><div id="meters"></div><p id="skill" class="muted"></p></div></div><div class="garageGrid"><div class="section"><h2>车库与研发</h2><div id="vehicles" class="vehicles"></div><p><b>共用改装</b> <small>每项三级，全车生效</small></p><div id="mods" class="mods"></div></div><div class="section"><h2>战役调度</h2><select id="mission" aria-label="选择任务"></select><p id="missionText"></p><p id="record"></p><div class="actions"><button id="deploy" class="cta">出动车组 ▸</button><button id="trial">自由试驾</button><button id="resume" hidden>继续未完战斗</button></div></div></div><section id="transfer" class="section"><h2>跨设备接力</h2><div class="actions"><button id="exportSave">导出进度文件</button><button id="importSave">导入进度文件</button><input id="pickSave" hidden type="file" accept=".json,application/json"></div><small>换设备前导出，在另一台设备的车库导入。文件包含未完成的战斗。</small></section><p id="notice"></p></section>
+<section id="battle" hidden><div class="bar row"><b id="sector"></b><span id="teams" class="hud"></span><span id="timer" class="mono"></span><button id="view">V　切换视角</button><button id="pause">暂停</button></div><div class="stage"><canvas id="field" style="width:100%;aspect-ratio:12/7" width="768" height="448" aria-label="三维像素战场，蓝绿为友方，橙红为对方"></canvas><canvas id="overlay3" width="768" height="448" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div id="veil" class="overlay" hidden><div><h2 id="vt"></h2><p id="vb"></p><div id="options" class="actions"></div></div></div></div><div id="steelTools" hidden><label>主炮 <progress id="loadbar" max="1"></progress></label> <label>星核 <progress id="chargebar" max="1"></progress></label> <button id="coreBtn"></button> <label><input id="assist" type="checkbox">普通弹辅助瞄准</label> <small>移动鼠标瞄准 · 左键单发 · 触屏拖动瞄准、轻点开火</small></div><div class="row bottom"><div><p id="feed" class="event"></p><b id="vitals"></b></div><div class="ops"><button id="ability"></button><button id="order"></button></div></div><div class="touch"><button data-key="a">←</button><button data-key="w">↑</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key=" ">开火</button></div><p class="notes">W/S 前进倒车 · A/D 转向 · V 切换视角 · 移动鼠标转炮塔，按住左键开火 · 空格自动瞄准开火 · E 车型技能 · Q 切换队友指令 · P 暂停</p></section></main><script>/* The MIT License
 
 Copyright © 2010-2023 three.js authors
 
@@ -56,9 +56,10 @@ function migrateSave(d){
  const finite=(o,keys)=>keys.every(k=>Number.isFinite(o[k]));
  if(!d||!integer(d.version??1,2)||!integer(d.credits,1e9)||!Array.isArray(d.owned)||!d.owned.includes(d.car)||!d.owned.every(x=>integer(x,5))||!integer(d.pick,11)||d.mods?.length!==3||!d.mods.every(x=>integer(x,3))||d.stars?.length!==12||!d.stars.every(x=>integer(x,3)))throw Error('车库数据无效');
  let b=d.saved;if(b){if(!integer(b.m,11)||!integer(b.rule,2)||!integer(b.control,9)||!finite(b,['elapsed','clock'])||b.units?.length!==10||!Array.isArray(b.bullets)||b.bullets.length>2000||b.cap?.length!==2||!b.cap.every(Number.isFinite))throw Error('战场数据无效');
- for(let [i,u] of b.units.entries())if(u.id!==i||!integer(u.team,1)||!integer(u.type,5)||!finite(u,['x','y','hp','max','speed','damage','delay','body','aim','reload','skill'])||u.max<=0||u.hp<0||u.hp>u.max||u.x<0||u.x>=768||u.y<0||u.y>=448)throw Error('车辆数据无效');
+ for(let [i,u] of b.units.entries())if(u.id!==i||!integer(u.team,1)||!integer(u.type,5)||!finite(u,['x','y','hp','max','speed','damage','delay','body','aim','reload','skill'])||u.max<=0||u.hp<0||u.hp>u.max||u.x<0||u.x>=(b.campaign?1536:768)||u.y<0||u.y>=(b.campaign?1152:448))throw Error('车辆数据无效');
  for(let s of b.bullets)if(!finite(s,['x','y','vx','vy','life','d'])||!integer(s.id,9))throw Error('弹道数据无效');
- for(let [key,hp] of Object.entries(b.walls||{}))if(!integer(+key,335)||!Number.isFinite(hp)||hp<0||hp>42)throw Error('地图数据无效');
+ for(let [key,hp] of Object.entries(b.walls||{}))if(!integer(+key,b.campaign?1727:335)||!Number.isFinite(hp)||hp<0||hp>(b.campaign?75:42))throw Error('地图数据无效');
+ if(b.campaign&&(!b.steel||!b.stats||b.reserve?.length!==11||b.charges?.length!==11||!b.reserve.every(x=>integer(x,2))||!b.charges.every(Number.isFinite)))throw Error("战役存档无效");
  b.camera=integer(b.camera,2)?b.camera:Number(!!b.first);b.walls??={}}
  d.version=2;return d
 }
@@ -87,6 +88,62 @@ function effects(v,dt){if(fxBattle!==B){fxBattle=B;history.clear();particles=[];
  if(u===player())engineSound(delta>.15);Object.assign(prev,{x:u.x,y:u.y,hp:u.hp});history.set(u.id,prev)}
  for(let f of particles){f.t+=dt;f.x+=f.dx*dt;f.y+=f.dy*dt;f.z+=f.dz*dt;if(f.kind==='chip')f.dz-=42*dt;let r=f.kind==='smoke'?2+f.t*5:f.kind==='dust'?1+f.t*2:3*(1-f.t/f.life);if(r>0)part(v,f.x,f.y,Math.max(0,f.z),r*2,r,r,f.color,f.t,'stone')}
  particles=particles.filter(f=>f.t<f.life)}
+
+// Combat confirms are presentation state; hit resolution remains in steelImpact.
+const hitStyles={
+ '有效命中':['普通命中','#ffc371',420,.10,'triangle'],
+ '未击穿':['未击穿','#c0cace',112,.19,'triangle'],
+ '跳弹':['跳弹','#a7def5',1220,.18,'sawtooth'],
+ '弱点命中':['弱点命中','#ff9866',670,.15,'triangle'],
+ '星核贯穿':['贯穿命中','#ffce58',78,.34,'sawtooth']
+};
+let hitScene=null,hitEvents=[];
+function recordImpact(b,u,kind,before,playerId){
+ if(headless)return;
+ if(hitScene!==B){hitScene=B;hitEvents=[]}
+ const outgoing=b.id===playerId,incoming=u.id===playerId;
+ if(!outgoing&&!incoming&&!canSee(player(),u))return;
+ let angle=Math.atan2(b.vy,b.vx),offset=angle-u.body+Math.PI;
+ let e={target:u.id,kind,at:B.elapsed,outgoing,incoming,dead:u.hp<=0,
+  amount:Math.ceil(before)-Math.ceil(u.hp),x:u.x-8*Math.cos(angle),y:u.y-8*Math.sin(angle),angle,offset};
+ hitEvents.push(e);if(hitEvents.length>32)hitEvents.shift();
+ let [label,color,f,d,wave]=hitStyles[kind];
+ burst(e.x,e.y,color,kind==='未击穿'?3:b.core?22:9);
+ if(outgoing||incoming){
+  note((incoming?'受到':'')+(e.dead?'击毁 · ':'')+label+(e.amount?' −'+e.amount:''),1.5);
+  beep(f,d,wave);if(e.dead&&outgoing){beep(780,.16,'sine');beep(980,.22,'sine')}
+ }
+}
+function impactModels(v){
+ if(hitScene!==B)return;
+ hitEvents=hitEvents.filter(e=>B.elapsed-e.at<4);
+ for(let e of hitEvents){
+  let age=B.elapsed-e.at,t=B.units[e.target],col=hitStyles[e.kind][1];
+  if(!e.incoming&&t.hp>0&&!canSee(player(),t))continue;
+  if(e.kind==='跳弹'&&age<.3){
+   const dir=e.angle+1.9;
+   part(v,e.x+Math.cos(dir)*age*100,e.y+Math.sin(dir)*age*100,10+age*33,8,1,1,col,dir);
+  }else if(e.kind==='星核贯穿'&&age<.45){
+   const radius=3+age*51;
+   for(let j=0;j<18;j++){let a=j*Math.PI/9;part(v,e.x+radius*Math.cos(a),e.y+radius*Math.sin(a),9,3,.8,1,col,a+Math.PI/2)}
+   if(age<.17)part(v,e.x,e.y,10,9,9,9,'#fff3a8',age*8,'stone');
+  }else if(e.amount&&age<.13){
+   let size=e.kind==='弱点命中'?7:3;
+   part(v,e.x,e.y,9,size,size,size,col,age*5,'stone');
+  }
+  if(e.amount&&t.hp>0){let a=t.body+e.offset;part(v,t.x+Math.cos(a)*6,t.y+Math.sin(a)*4,8.25,2.5,.35,2,'#4c4036',a,'stone')}
+ }
+}
+function impactHud(g){
+ if(hitScene!==B)return;let e=hitEvents.slice().reverse().find(h=>h.outgoing&&B.elapsed-h.at<1.25);
+ if(!e)return;
+ const age=B.elapsed-e.at,[label,col]=hitStyles[e.kind],x=g.canvas.width/2,y=g.canvas.height/2;
+ g.save();g.globalAlpha=Math.min(1,(1.25-age)/.35);g.strokeStyle=col;g.lineWidth=2;
+ if(age<.28){for(let a of [.785,2.356,3.927,5.498]){g.beginPath();g.moveTo(x+11*Math.cos(a),y+11*Math.sin(a));g.lineTo(x+17*Math.cos(a),y+17*Math.sin(a));g.stroke()}}
+ let text=(e.dead?'击毁 · ':'')+label+(e.amount?'  −'+e.amount:'');
+ g.font='bold 16px system-ui';g.textAlign='center';let width=g.measureText(text).width+24;
+ g.fillStyle='#172921e8';g.fillRect(x-width/2,y+33,width,28);g.fillStyle=col;g.fillText(text,x,y+53);g.restore()
+}
 
 // Shared mesh batches keep the simulation free of GPU objects.
 const geometries={box:new THREE.BoxGeometry(1,1,1),drum:new THREE.CylinderGeometry(.5,.5,1,10),cone:new THREE.ConeGeometry(.5,1,6),stone:new THREE.IcosahedronGeometry(.5,0)};
@@ -143,16 +200,16 @@ function renderBattle(){world??=viewport('field',0xc5c7b7);let v=world;frame(v);
  for(let i=0;i<grid.length;i++){let x=(i%C+.5)*T,y=(Math.floor(i/C)+.5)*T,d=B.walls[i]!==undefined;if(!grid[i]){if(d)part(v,x,y,1,15,3,12,map[3],i,'stone');continue}
  let h=d?11:18+hash(i)*9;part(v,x,y,h/2,31,h,31,map[3]);part(v,x,y,h,32,2,32,map[4]);for(let side of [-1,1]){part(v,x+side*15.6,y,h*.45,1.2,1.4,31,map[2]);part(v,x,y+side*15.6,h*.45,31,1.4,1.2,map[2])}if(d){part(v,x+15.6,y,h*.55,.6,6,2,'#463e36',0,'box',.4);continue}
  if(B.steel&&i%3===0){part(v,x,y,h+2,30,14,26,'#7c8070',i,'stone')}else if(zone===0){for(let k=0;k<3;k++){let tx=x+(hash(i+k*19)-.5)*19,ty=y+(hash(i+k*33+8)-.5)*19;part(v,tx,ty,h+5,3,9,3,'#655940');part(v,tx,ty,h+13,12,20,12,k%2?'#657a55':'#4c6755',i,'cone')}}else if(zone===2){part(v,x,y,h+4,19,14,18,'#b5cec8',i,'stone')}else if(zone===3){part(v,x,y,h+4,37,10,36,'#ab7356',Math.PI/4,'cone')}else if(zone===5){part(v,x,y,h+5,20,15,20,'#b0aaa4',0,'stone')}else{part(v,x,y,h+2,21,4,16,zone===4?'#d5e1d6':'#8b7250');for(let k=-1;k<=1;k++)part(v,x+k*5,y,h+4.2,2,1,11,map[3])}}
- for(let [p,col] of B.steel?[]:[[goal(0),'#d9a54c'],[flagA,'#68a792']]){part(v,p.x,p.y,17,1,34,1,'#505e54');part(v,p.x,p.y+5,30,1,8,10,col)}
+ for(let [p,col] of B.campaign?(B.rule===0?[[objectives.home,'#68a792'],[objectives.away,'#d9a54c']]:[[missionGoal(0),'#e6c87e']]):B.steel?[]:[[goal(0),'#d9a54c'],[flagA,'#68a792']]){if(B.campaign)for(let i=0;i<20;i++){let a=i*Math.PI/10;part(v,p.x+34*Math.cos(a),p.y+34*Math.sin(a),.6,6,1,2,col,a+Math.PI/2)}part(v,p.x,p.y,17,1,34,1,'#505e54');part(v,p.x,p.y+5,30,1,8,10,col)}
  if(B.drop)part(v,B.drop.x,B.drop.y,7,9,15,9,'#a6ceac',B.elapsed,'stone');
  effects(v,Math.min(.05,Math.max(0,B.elapsed-fxTime)));let top=B.camera===2;for(let t of B.units)if((t!==u||!first||top)&&(!B.steel||t.team===u.team||canSee(u,t)))tank(v,t,B.elapsed);
  for(let b of B.bullets)part(v,b.x,b.y,B.steel?b.z-groundZ(b.x,b.y):10,b.core?16:8,b.core?3:1,b.core?3:1,b.core?'#abfff6':'#ffe08c',Math.atan2(b.vy,b.vx));
  for(let f of sparks)part(v,f.x,f.y,2+f.t*16,2,2,2,f.col,f.t*5,'stone');
- let cam=top?v.top:v.cam;if(top){cam.position.set(W/2,550,H/2+.01);cam.lookAt(W/2,0,H/2)}else{let back=0;if(!first)for(let k=2;k<=48;k+=2){if(block(u.x-k*cs,u.y-k*sn))break;back=k}cam.position.set(u.x-back*cs,first?13:14+back*.27,u.y-back*sn);cam.lookAt(u.x+160*cs,10,u.y+160*sn)}
+ if(B.steel)impactModels(v);let cam=top?v.top:v.cam;if(top){cam.position.set(W/2,550,H/2+.01);cam.lookAt(W/2,0,H/2)}else{let back=0;if(!first)for(let k=2;k<=48;k+=2){if(block(u.x-k*cs,u.y-k*sn))break;back=k}cam.position.set(u.x-back*cs,first?13:14+back*.27,u.y-back*sn);cam.lookAt(u.x+160*cs,10,u.y+160*sn)}
  if(B.steel){if(top){cam.zoom=.4;cam.updateProjectionMatrix()}else{cam.position.y+=groundZ(u.x,u.y);cam.lookAt(u.x+cs*160,groundZ(u.x,u.y)+11+160*Math.tan(u.pitch),u.y+sn*160)}}else if(top){cam.zoom=1;cam.updateProjectionMatrix()}if(!top&&u.tf>0)cam.position.y+=Math.sin(u.tf*120)*u.tf*4;paint(v,cam);let g=$('overlay3').getContext('2d');g.clearRect(0,0,W,H);
  if($('quality').selectedIndex>=2&&$('bloom').checked){g.save();g.globalCompositeOperation='lighter';for(let b of B.bullets){if(!sight(u,b))continue;point3.set(b.x,10,b.y).project(cam);if(Math.abs(point3.z)>1)continue;let x=(1+point3.x)*W/2,y=(1-point3.y)*H/2;let halo=g.createRadialGradient(x,y,0,x,y,7);halo.addColorStop(0,'#ffcb7899');halo.addColorStop(1,'#ffcb7800');g.fillStyle=halo;g.fillRect(x-7,y-7,14,14)}g.restore()}
  for(let t of B.units){if(!t.hp||t===u||!sight(u,t))continue;point3.set(t.x,19+(B.steel?groundZ(t.x,t.y):0),t.y).project(cam);if(Math.abs(point3.z)>=1)continue;let x=(point3.x+1)*384,y=(1-point3.y)*224;rect(g,x-15,y,30,4,'#273839');rect(g,x-14,y+1,28*t.hp/t.max,2,t.team?'#ffa684':'#aaf4d0')}
- if(!top){if(B.steel)drawSteelReticle(g,u,cam);else ring(g,384,224,8,'#fff8d8',1.5)}rect(g,16,405,160,29,'#21372edc');rect(g,22,427,147*u.hp/u.max,4,'#a8d4a8');g.fillStyle='#fff0cb';g.font='bold 12px monospace';g.fillText(cars[u.type][0]+'  '+Math.ceil(u.hp)+' / '+u.max,22,421)}
+ if(B.steel)impactHud(g);if(!top){if(B.steel)drawSteelReticle(g,u,cam);else ring(g,384,224,8,'#fff8d8',1.5)}rect(g,16,405,160,29,'#21372edc');rect(g,22,427,147*u.hp/u.max,4,'#a8d4a8');g.fillStyle='#fff0cb';g.font='bold 12px monospace';g.fillText(cars[u.type][0]+'  '+Math.ceil(u.hp)+' / '+u.max,22,421)}
 
 // Arcade test-range rules. Distances use game units and all timers use seconds.
 const STEEL={duration:270,speed:.65,reverse:.45,accel:17,brake:32,hull:1.05,turret:1.45,reload:[3.8,2.5,6.5,2,3.6,5.7],damage:[47,38,65,36,46,58],range:[330,265,390,275,315,375],charge:90,bonus:8,stock:2,searchThrottle:.55,prep:.85,mult:4.5,armor:[.65,1,1.5],shell:310,spread:.055,settle:1.1,lanes:[180,377,570,765,955]};
@@ -165,32 +222,33 @@ function solidAt(x,y,z){if(z<=groundZ(x,y)||x<0||x>=W||y<0||y>=H)return true;let
 function canSee(u,v){let d=dist(u,v);if(d>480||(grove(v.x,v.y)&&v.exposed<=0&&d>180))return false;let a=groundZ(u.x,u.y)+11,b=groundZ(v.x,v.y)+10,n=Math.ceil(d/10);for(let i=1;i<n;i++){let f=i/n;if(solidAt(u.x+(v.x-u.x)*f,u.y+(v.y-u.y)*f,a+(b-a)*f))return false}return true}
 const angleDiff=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),approach=(a,b,step)=>a+Math.max(-step,Math.min(step,b-a));
 function mapSteel(){C=48;R=36;W=C*T;H=R*T;grid=new Uint8Array(C*R);routes.clear();map=maps[0];for(let j=0;j<5;j++)for(let [x,dy] of [[17,-1],[29,1],[21,2],[26,-2]]){let row=Math.floor(STEEL.lanes[j]/T)+dy;grid[row*C+x]=1;grid[row*C+x+1]=1}}
-function startSteel(type=preview){steelRequest=true;launch(0);steelRequest=false;B.steel=true;mapSteel();B.clock=STEEL.duration;B.stats={contact:null,shots:0,hits:0,kills:0,core:0,cover:0,crowded:0,samples:0};B.reserve=Array(11).fill(2);B.charges=Array(11).fill(90);B.points=[0,0];for(let u of B.units){u.type=u.id===0?type:(u.id+type)%6;let v=cars[u.type];Object.assign(u,{x:u.team?W-77:77,y:STEEL.lanes[u.id%5],hp:v[2],max:v[2],speed:v[3]*STEEL.speed,delay:STEEL.reload[u.type],damage:STEEL.damage[u.type],velocity:0,stable:1,exposed:0,pitch:0,want:u.team?Math.PI:0,reload:0,prep:0,state:'搜索',think:0,seen:null,way:null})}B.toast='W/S 驾驶，A/D 转车体，拖动画面瞄准，空格单发；R 准备星核。';B.toastTime=8;$('sector').textContent='裂脊盆地 / 钢铁博弈 5V5';$('steelTools').hidden=false;hud();draw()}
-function driveSteel(u,throttle,turn,dt){u.body+=turn*STEEL.hull*dt*Math.sqrt(u.speed/45);let slope=grade(u.x,u.y,u.body),v=u.speed*(throttle<0?STEEL.reverse:1)*throttle/(1+2*Math.max(0,slope*Math.sign(throttle)));u.velocity=approach(u.velocity,v,(throttle?STEEL.accel:STEEL.brake)*dt);let x=u.x+Math.cos(u.body)*u.velocity*dt,y=u.y+Math.sin(u.body)*u.velocity*dt;if(clear(x,y)){u.x=x;u.y=y}else u.velocity=0;u.stable=approach(u.stable,Math.abs(u.velocity)<2?1:0,dt/STEEL.settle)}
+function startSteel(type=preview,m=0,campaign=false){steelRequest=true;launchBase(m);steelRequest=false;B.steel=true;B.campaign=campaign;mapSteel();B.clock=STEEL.duration;B.stats={contact:null,shots:0,hits:0,kills:0,core:0,cover:0,crowded:0,samples:0};B.reserve=Array(11).fill(2);B.charges=Array(11).fill(90);B.points=[0,0];for(let u of B.units){u.type=u.id===0?type:(u.id+type+m)%6;let v=cars[u.type];Object.assign(u,{x:u.team?W-77:77,y:STEEL.lanes[u.id%5],hp:v[2],max:v[2],speed:v[3]*STEEL.speed,delay:STEEL.reload[u.type],damage:STEEL.damage[u.type],velocity:0,stable:1,exposed:0,pitch:0,want:u.team?Math.PI:0,reload:0,prep:0,state:'搜索',think:0,seen:null,way:null})}if(campaign){let u=player();u.hp=u.max=Math.round(u.max*(1+.12*db.mods[0]));u.speed*=1+.07*db.mods[1];u.delay*=1-.07*db.mods[2]}
+ B.toast='W/S 驾驶，A/D 转车体，移动鼠标瞄准，左键单发；R 准备星核。';B.toastTime=8;$('sector').textContent='裂脊盆地 / 钢铁博弈 5V5';$('steelTools').hidden=false;if(!campaign){hud();draw()}}
+function driveSteel(u,throttle,turn,dt){u.body+=turn*STEEL.hull*dt*Math.sqrt(u.speed/45);let slope=grade(u.x,u.y,u.body),v=u.speed*(u.type===1&&u.buff>0?1.8:1)*(throttle<0?STEEL.reverse:1)*throttle/(1+2*Math.max(0,slope*Math.sign(throttle)));u.velocity=approach(u.velocity,v,(throttle?STEEL.accel:STEEL.brake)*dt);let x=u.x+Math.cos(u.body)*u.velocity*dt,y=u.y+Math.sin(u.body)*u.velocity*dt;if(clear(x,y)){u.x=x;u.y=y}else u.velocity=0;u.stable=approach(u.stable,Math.abs(u.velocity)<2?1:0,dt/STEEL.settle)}
 function visibleTarget(u){let best=null,d=Infinity;for(let v of B.units)if(v.hp>0&&v.team!==u.team&&dist(u,v)<d&&canSee(u,v)){best=v;d=dist(u,v)}return best}
 function slot(u){return u.id===B.control?10:u.id}
 function shotSpread(u){return STEEL.spread*(1-u.stable)}
-function fireSteel(u,core=false){if(u.reload>0||u.prep>0)return;u.reload=u.delay;u.tf=.13;u.exposed=4;let a=u.aim+(Math.random()-.5)*shotSpread(u),d=u.damage*(core?STEEL.mult:1);B.bullets.push({x:u.x+12*Math.cos(a),y:u.y+12*Math.sin(a),z:groundZ(u.x,u.y)+11,vx:Math.cos(a)*STEEL.shell,vy:Math.sin(a)*STEEL.shell,vz:Math.tan(u.pitch)*STEEL.shell,life:2.2,id:u.id,team:u.team,slot:slot(u),k:u.type,d,core});B.stats.shots++;if(core){B.reserve[slot(u)]--;B.charges[slot(u)]=90;B.stats.core++;if(u===player())B.stats.playerCore=(B.stats.playerCore||0)+1;plume(u.x,u.y,12,'#f9d289','fire',7)}if(u.id===B.control||dist(u,player())<300)beep(core?60:95,core?.42:.24,'sawtooth')}
+function fireSteel(u,core=false){if(u.reload>0||u.prep>0)return;u.reload=u.delay*(u.type===3&&u.buff>0?.48:1);u.tf=.13;u.exposed=4;let a=u.aim+(Math.random()-.5)*shotSpread(u),d=u.damage*(core?STEEL.mult:1);B.bullets.push({x:u.x+12*Math.cos(a),y:u.y+12*Math.sin(a),z:groundZ(u.x,u.y)+11,vx:Math.cos(a)*STEEL.shell,vy:Math.sin(a)*STEEL.shell,vz:Math.tan(u.pitch)*STEEL.shell,life:2.2,id:u.id,team:u.team,slot:slot(u),k:u.type,d,core});B.stats.shots++;if(core){B.reserve[slot(u)]--;B.charges[slot(u)]=90;B.stats.core++;if(u===player())B.stats.playerCore=(B.stats.playerCore||0)+1;plume(u.x,u.y,12,'#f9d289','fire',7)}if(u.id===B.control||dist(u,player())<300)beep(core?60:95,core?.42:.24,'sawtooth')}
 function prepareCore(u){if((headless||u!==player()||!assist)&&u.reload<=0&&u.prep<=0&&B.reserve[slot(u)]>0&&B.charges[slot(u)]<=0){u.prep=STEEL.prep;return true}return false}
-function steelImpact(b,u){let a=Math.abs(angleDiff(u.body,Math.atan2(-b.vy,-b.vx))),front=a<.83,rear=a>2.28;
+function steelImpact(b,u){let before=u.hp,playerId=B.control;let a=Math.abs(angleDiff(u.body,Math.atan2(-b.vy,-b.vx))),front=a<.83,rear=a>2.28;
  let ric=!b.core&&front&&a>.66&&Math.random()<.26,blocked=!b.core&&u.type===2&&front&&Math.random()<.12;
  let kind=b.core?'星核贯穿':ric?'跳弹':blocked?'未击穿':rear?'弱点命中':'有效命中';
  let damage=ric||blocked?0:b.d*(b.core?1:STEEL.armor[front?0:rear?2:1]);if(damage){B.stats.firstHit??=B.elapsed;u.hitCount=(u.hitCount||0)+1;hurt(u,damage,b.id);B.stats.hits++;if(!b.core)B.charges[b.slot]=Math.max(0,B.charges[b.slot]-8);if(u.hp===0){B.stats.kills++;B.stats.killingHits=(B.stats.killingHits||0)+u.hitCount}if(b.id===B.control)B.hits++}
- burst(u.x,u.y,b.core?'#fff1a6':ric?'#c0e7ff':rear?'#ffac76':'#d1cbb4',b.core?22:8);
- if(b.id===B.control||u.id===B.control){note(u.hp===0?'击毁 · '+kind:kind,1.8);beep(b.core?120:ric?770:blocked?210:rear?520:320,.15)}
+ if(!headless)recordImpact(b,u,kind,before,playerId);
 }
 function navigateSteel(u,dest){let wanted=(Math.floor(dest.y/T))*C+Math.floor(dest.x/T),start=(u.y>>5)*C+(u.x>>5);if(start===wanted)return dest;
  let cache=u.pathCache;
  if(cache&&cache.goal===wanted&&cache.revision===B.revision&&cache.next[start]!==undefined)return center(cache.next[start]);
- if(grid[wanted]){let free=adj(wanted).filter(k=>!grid[k]);if(!free.length)return u;wanted=free[0]}
+ if(grid[wanted]){let best=Infinity;for(let k=0;k<grid.length;k++){if(grid[k])continue;let d=Math.hypot((k%C+.5)*T-dest.x,(Math.floor(k/C)+.5)*T-dest.y);if(d<best){best=d;wanted=k}}}
  const score=new Map([[start,0]]),parent=new Map(),heap=[];
  function push(k,rank){let i=heap.length;heap.push(null);while(i){let p=(i-1)>>1;if(heap[p].rank<=rank)break;heap[i]=heap[p];i=p}heap[i]={k,rank}}
  function pop(){let first=heap[0],last=heap.pop();if(heap.length){let i=0;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1].rank<heap[j].rank)j++;if(last.rank<=heap[j].rank)break;heap[i]=heap[j];i=j}heap[i]=last}return first.k}
  function center(k){return {x:(k%C+.5)*T,y:(Math.floor(k/C)+.5)*T}}
  push(start,0);while(heap.length){let k=pop();if(k===wanted){let next={};while(parent.has(k)){let prev=parent.get(k);next[prev]=k;k=prev}u.pathCache={goal:wanted,revision:B.revision,next};return next[start]===undefined?dest:center(next[start])}
  for(let j of adj(k)){if(grid[j])continue;let a=center(j),b=center(k),g=score.get(k)+1+.05*Math.abs(groundZ(a.x,a.y)-groundZ(b.x,b.y));if(g>=(score.get(j)??Infinity))continue;score.set(j,g);parent.set(j,k);push(j,g+Math.abs(j%C-wanted%C)+Math.abs(Math.floor(j/C)-Math.floor(wanted/C)))}}
- return u}
-function planSteel(u){let enemy=visibleTarget(u),lane=STEEL.lanes[u.id%5],dir=u.team?-1:1,range=STEEL.range[u.type],dest={x:W/2+dir*65,y:lane+(H/2-lane)*clamp((B.elapsed-90)/70,0,.82)};u.target=enemy?.id??null;
+ return {x:u.x,y:u.y}}
+function planSteel(u){let enemy=visibleTarget(u),lane=STEEL.lanes[u.id%5],dir=u.team?-1:1,range=STEEL.range[u.type],dest={x:W/2+dir*65,y:lane+(H/2-lane)*clamp((B.elapsed-90)/70,0,.82)};if(B.campaign){let p=missionGoal(u.team);let spread=Math.max(0,1-B.elapsed/100);dest={x:p.x,y:p.y+(lane-H/2)*spread};if(B.rule===2&&!u.team)dest={x:p.x+110+(u.id%2)*65,y:p.y+(lane-H/2)*.32};if(!u.team&&B.order&&u!==player())dest={x:player().x,y:player().y+(u.id-2)*23}}
+ u.target=enemy?.id??null;
  if(enemy){u.seen={x:enemy.x,y:enemy.y,time:B.elapsed};B.stats.contact??=B.elapsed}
  let memory=u.seen&&B.elapsed-u.seen.time<8?u.seen:null;u.state=enemy?'接近射位':memory?'重新定位':'搜索';
  if(memory){let dx=memory.x-u.x,dy=memory.y-u.y,d=Math.hypot(dx,dy)||1;
@@ -200,23 +258,59 @@ function planSteel(u){let enemy=visibleTarget(u),lane=STEEL.lanes[u.id%5],dir=u.
 function aiSteel(u,dt){u.think-=dt;if(u.think<=0)planSteel(u);let t=B.units[u.target];if(t&&t.hp&&canSee(u,t)){u.want=Math.atan2(t.y-u.y,t.x-u.x);u.pitch=Math.atan2(groundZ(t.x,t.y)-groundZ(u.x,u.y)-1,dist(u,t));if(u.state==='瞄准'&&u.stable>.65&&Math.abs(angleDiff(u.aim,u.want))<.075&&!u.prep){if(!prepareCore(u))fireSteel(u)}}else if(u.way)u.want=Math.atan2(u.way.y-u.y,u.way.x-u.x);
  let d=u.way?angleDiff(u.body,Math.atan2(u.way.y-u.y,u.way.x-u.x)):0;driveSteel(u,u.stop?0:Math.abs(d)<1?(u.state==="搜索"?STEEL.searchThrottle:1):0,u.stop?0:clamp(d*2,-1,1),dt)}
 function tickSteel(dt){B.coverCells??=Array.from(grid.keys()).filter(i=>grid[i]);B.elapsed+=dt;B.clock-=dt;B.toastTime-=dt;for(let i=0;i<11;i++)B.charges[i]=Math.max(0,B.charges[i]-dt);
- for(let u of B.units){if(!u.hp)continue;let old=u.reload;u.reload=Math.max(0,old-dt);if(old&&u.reload===0&&u===player())beep(580,.08);u.tf-=dt;u.exposed-=dt;if(u.prep>0){u.prep-=dt;if(u.prep<=0)fireSteel(u,true)}
+ for(let u of B.units){if(!u.hp)continue;u.skill=Math.max(0,u.skill-dt);u.guard-=dt;u.buff-=dt;let old=u.reload;u.reload=Math.max(0,old-dt);if(old&&u.reload===0&&u===player())beep(580,.08);u.tf-=dt;u.exposed-=dt;if(u.prep>0){u.prep-=dt;if(u.prep<=0)fireSteel(u,true)}
  if(u!==player()||headless)aiSteel(u,dt);else{let forward=Number(keys.has('w')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown')),turn=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'));driveSteel(u,forward,turn,dt);u.want+=(Number(keys.has("l"))-Number(keys.has("j")))*dt*STEEL.turret;u.pitch=clamp(u.pitch+(Number(keys.has("i"))-Number(keys.has("k")))*dt*.35,-.4,.4);if(assist&&!u.prep){let t=visibleTarget(u);if(t){u.want=Math.atan2(t.y-u.y,t.x-u.x);u.pitch=Math.atan2(groundZ(t.x,t.y)-groundZ(u.x,u.y),dist(t,u))}}if(shotTap){fireSteel(u);shotTap=false}}
  if(u.prep<=0)u.aim+=clamp(angleDiff(u.aim,u.want),-STEEL.turret*dt,STEEL.turret*dt)}
  for(let b of B.bullets){b.life-=dt;let n=Math.ceil(dt*STEEL.shell/3);for(let i=0;i<n&&b.life>0;i++){b.x+=b.vx*dt/n;b.y+=b.vy*dt/n;b.z+=b.vz*dt/n;if(solidAt(b.x,b.y,b.z)){let k=(b.y>>5)*C+(b.x>>5);if(grid[k]&&b.z>groundZ(b.x,b.y)){B.walls[k]=Math.max(0,(B.walls[k]??75)-b.d);if(!B.walls[k]){grid[k]=0;B.revision=(B.revision||0)+1;routes.clear();plume(b.x,b.y,9,'#a99775','chip',14)}}b.life=0;break}let t=B.units.find(u=>u.hp&&u.team!==b.team&&Math.abs(b.z-groundZ(u.x,u.y)-8)<9&&dist(u,b)<12);if(t){steelImpact(b,t);b.life=0}}}B.bullets=B.bullets.filter(b=>b.life>0);
  for(let f of sparks){f.x+=f.vx*dt;f.y+=f.vy*dt;f.t-=dt}sparks=sparks.filter(f=>f.t>0);
  let alive=B.units.filter(u=>u.hp>0);for(let [i,u] of alive.entries())for(let v of alive.slice(i+1)){let d=dist(u,v);if(d>=25)continue;let k=(25-d)*dt/(d||1);for(let [a,n] of [[u,1],[v,-1]]){let x=a.x+(u.x-v.x)*k*n,y=a.y+(u.y-v.y)*k*n;if(clear(x,y)){a.x=x;a.y=y}}}
  if(Math.floor(B.elapsed)!==Math.floor(B.elapsed-dt)){B.stats.samples++;B.stats.cover+=alive.filter(u=>u.state==='撤回掩体'&&u.reload>0).length;B.stats.crowded+=alive.filter(u=>alive.some(v=>v!==u&&v.team===u.team&&dist(u,v)<35)).length;for(let u of alive)if(Math.abs(u.x-W/2)<112)B.points[u.team]++}
- if(!alive.some(u=>!u.team)||!alive.some(u=>u.team)||B.clock<=0){mode='result';if(!headless)modal((alive.some(u=>!u.team)&&(!alive.some(u=>u.team)||B.points[0]>B.points[1]))?'试验胜利':B.points[0]===B.points[1]&&alive.some(u=>!u.team)?'平局':'试验落败',B.points.join(' : ')+'　中线控制积分 · '+Math.round(B.elapsed)+' 秒 · 击毁 '+B.stats.kills,[['返回车库',garage],['再试一次',()=>startSteel(player().type)]]);return}
+ if(B.campaign){if(campaignEnd(dt,alive))return;campaignRelay();saveT+=dt;if(saveT>=2){saveT=0;checkpoint()}}else if(!alive.some(u=>!u.team)||!alive.some(u=>u.team)||B.clock<=0){mode='result';if(!headless)modal((alive.some(u=>!u.team)&&(!alive.some(u=>u.team)||B.points[0]>B.points[1]))?'试验胜利':B.points[0]===B.points[1]&&alive.some(u=>!u.team)?'平局':'试验落败',B.points.join(' : ')+'　中线控制积分 · '+Math.round(B.elapsed)+' 秒 · 击毁 '+B.stats.kills,[['返回车库',garage],['再试一次',()=>startSteel(player().type)]]);return}
  if(!headless&&Math.floor(B.elapsed*8)!==Math.floor((B.elapsed-dt)*8))hud()}
 
 function basinMesh(v){
- if(!steelTerrain){let geo=new THREE.PlaneGeometry(1536,1152,144,108);geo.rotateX(-Math.PI/2);geo.translate(768,0,576);let p=geo.attributes.position,col=[],c=new THREE.Color();for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getZ(i),z=groundZ(x,y);p.setY(i,z);c.set(grove(x,y)?'#626f51':z>32?'#9c9678':z<0?'#78877a':'#889571');c.multiplyScalar(.93+.09*hash(i));col.push(c.r,c.g,c.b)}geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();steelTerrain=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true}));steelTerrain.receiveShadow=true;v.scene.add(steelTerrain)}
+ if(steelTerrain&&steelTerrain.userData.zone!==map[0]){v.scene.remove(steelTerrain);steelTerrain.geometry.dispose();steelTerrain.material.dispose();steelTerrain=null}
+ if(!steelTerrain){let geo=new THREE.PlaneGeometry(1536,1152,144,108);geo.rotateX(-Math.PI/2);geo.translate(768,0,576);let p=geo.attributes.position,col=[],c=new THREE.Color();for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getZ(i),z=groundZ(x,y);p.setY(i,z);c.set(grove(x,y)?'#626f51':z>32?map[4]:z<0?map[3]:map[1]);c.multiplyScalar(.93+.09*hash(i));col.push(c.r,c.g,c.b)}geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();steelTerrain=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true}));steelTerrain.userData.zone=map[0];steelTerrain.receiveShadow=true;v.scene.add(steelTerrain)}
  steelTerrain.visible=true;
- for(let j=0;j<5;j++){let y=STEEL.lanes[j];for(let i=0;i<48;i++){let x=i*32+16;part(v,x,y+Math.sin(i*.23+j)*23,.35,31,.5,8,'#aaac83',0);if(i===24){part(v,x,y,10,1,20,1,'#635b49');part(v,x,y+4,17,1,6,8,'#ddba73')}}}
+ for(let j=0;j<5;j++){let y=STEEL.lanes[j];for(let i=0;i<48;i++){let x=i*32+16;part(v,x,y+Math.sin(i*.23+j)*23,.35,31,.5,8,'#aaac83',0);if(i===24&&!B.campaign){part(v,x,y,10,1,20,1,'#635b49');part(v,x,y+4,17,1,6,8,'#ddba73')}}}
  
  for(let i=0;i<650;i++){let x=hash(i+81)*W,y=hash(i+211)*H;if(grove(x,y)){part(v,x,y,4,2,8,2,'#695742');part(v,x,y,15,15,23,15,'#536c51',i,'cone')}}
 }
+
+const objectives={home:{x:176,y:576},away:{x:1360,y:576},center:{x:768,y:576}};
+function missionGoal(team){return B.rule===1?objectives.center:B.rule===2||team===1?objectives.home:objectives.away}
+function buildSector(){
+ mapSteel();map=maps[B.m%6];grid.fill(0);
+ for(let [x,y,w,h] of map[5]){
+  for(let j=Math.round(y*R/14);j<Math.round((y+h)*R/14);j++)for(let i=x*2;i<(x+w)*2;i++)grid[j*C+i]=1;
+ }
+ for(let p of Object.values(objectives))for(let k=0;k<grid.length;k++){
+  if(Math.hypot((k%C+.5)*32-p.x,(Math.floor(k/C)+.5)*32-p.y)<88)grid[k]=0
+ }
+ for(let k in B.walls)if(!B.walls[k])grid[k]=0;
+ B.coverCells=Array.from(grid.keys()).filter(i=>grid[i]);routes.clear()
+}
+function launch(m,snap){
+ if(snap&&!snap.campaign){launchBase(m,snap);return}
+ startSteel(db.car,m,true);
+ if(snap){B=JSON.parse(JSON.stringify(snap));first=B.camera===1}
+ buildSector();first=B.camera===1||(!B.camera&&B.first);shotTap=false;keys.clear();
+ $('sector').textContent=missions[m]+' · '+map[0]+' / '+modes[B.rule];
+ $('battle').classList.add('campaign');note(brief[B.rule]+'　移动鼠标瞄准，左键单发。',6);checkpoint();hud();draw()
+}
+function objectiveStatus(){
+ let p=missionGoal(0),u=player(),bearing=angleDiff(u.aim,Math.atan2(p.y-u.y,p.x-u.x));
+ let arrow=dist(u,p)<35?'◎':Math.abs(bearing)<.28?'↑':Math.abs(bearing)>2.75?'↓':bearing>0?'→':'←';
+ return modes[B.rule]+' '+arrow+' '+Math.round(dist(u,p))+'　同步 '+Math.floor(B.cap[0])+'% / '+Math.floor(B.cap[1])+'%'
+}
+function campaignEnd(dt,alive){
+ if(!alive.some(u=>u.team===0)||!alive.some(u=>u.team===1)){finish(alive.some(u=>!u.team),'一方车组已全部退场');return true}
+ if(B.clock<=0){finish(B.rule===2,B.rule===2?'守卫时间达成':'限时内未夺取目标');return true}
+ cap(dt);return mode==='result'
+}
+
+function campaignRelay(){if(B.m>=6){B.nextDrop??=9;if(!B.drop&&B.elapsed>=B.nextDrop){let cycle=Math.floor(B.elapsed/20);let pts=[{x:768,y:576},{x:740,y:576},{x:800,y:576}].filter(p=>clear(p.x,p.y));B.drop={...pts[cycle%pts.length]};note(shifts[B.m%3],4)}
+if(B.drop){let u=player();if(dist(u,B.drop)<22){if(B.m%3===0)u.hp=Math.min(u.max,u.hp+48);else if(B.m%3===1)u.skill=0;else B.units.filter(a=>!a.team&&a.hp>0).forEach(a=>a.hp=Math.min(a.max,a.hp+20));burst(B.drop.x,B.drop.y,'#b5fff0',16);B.drop=null;B.nextDrop=B.elapsed+18;beep(740,.16);note('中继能量已接收。')}}}}
 
 
 'use strict';
@@ -249,10 +343,10 @@ function poly(g,pts,col){g.fillStyle=col;g.beginPath();pts.forEach(([x,y],i)=>i?
 function garageArt(){renderGarage()}
 const modnames=['车体','驱动','充能'];function unlocked(){let i=db.stars.findIndex(v=>!v);return i<0?11:i}
 function btn(txt,fn){let b=document.createElement('button');b.textContent=txt;b.onclick=fn;return b}
-function garage(){C=24;R=14;W=C*T;H=R*T;$('steelTools').hidden=true;mode='garage';paused=false;B=null;$('battle').hidden=true;$('garage').hidden=false;let v=cars[preview];$('wallet').textContent='合金 ◈ '+db.credits+'　✦ '+db.stars.reduce((a,b)=>a+b,0)+'/36';$('role').textContent='SF–0'+(preview+1)+' / '+v[1];$('model').textContent=v[0];$('intro').textContent=v[7];$('skill').textContent='主动技能　'+v[8];$('meters').replaceChildren();[['耐久',Math.round(v[2]*(1+db.mods[0]*.12)),340],['速度',Math.round(v[3]*(1+db.mods[1]*.07)),120],['威力',v[4],52]].forEach(([n,p,m])=>{let row=document.createElement('div');row.className='meter';row.innerHTML='<span>'+n+'</span><div class="track"><div class="fill" style="width:'+Math.min(100,p/m*100)+'%"></div></div><b>'+p+'</b>';$('meters').append(row)});
+function garage(){$('battle').classList.remove('campaign');C=24;R=14;W=C*T;H=R*T;$('steelTools').hidden=true;mode='garage';paused=false;B=null;$('battle').hidden=true;$('garage').hidden=false;let v=cars[preview];$('wallet').textContent='合金 ◈ '+db.credits+'　✦ '+db.stars.reduce((a,b)=>a+b,0)+'/36';$('role').textContent='SF–0'+(preview+1)+' / '+v[1];$('model').textContent=v[0];$('intro').textContent=v[7];$('skill').textContent='主动技能　'+v[8];$('meters').replaceChildren();[['耐久',Math.round(v[2]*(1+db.mods[0]*.12)),340],['速度',Math.round(v[3]*STEEL.speed*(1+db.mods[1]*.07)),80],['威力',STEEL.damage[preview],70]].forEach(([n,p,m])=>{let row=document.createElement('div');row.className='meter';row.innerHTML='<span>'+n+'</span><div class="track"><div class="fill" style="width:'+Math.min(100,p/m*100)+'%"></div></div><b>'+p+'</b>';$('meters').append(row)});
 $('vehicles').replaceChildren();cars.forEach((v,i)=>{let b=btn(v[0]+(db.owned.includes(i)?'':' ◈'+v[6]),()=>{preview=i;if(db.owned.includes(i)){db.car=i;store()}garage()});if(i===preview)b.className='active';$('vehicles').append(b)});
 $('mods').replaceChildren();modnames.forEach((n,i)=>{let lv=db.mods[i],cost=55+lv*50;let b=btn(n+' '+lv+'/3'+(lv<3?' · ◈'+cost:''),()=>{if(lv>=3||db.credits<cost)return;db.credits-=cost;db.mods[i]++;store();garage()});b.disabled=lv>=3||db.credits<cost;$('mods').append(b)});
-$('mission').replaceChildren();missions.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=String(i+1).padStart(2,'0')+'　'+m+' · '+maps[i%6][0]+(i>unlocked()?'　未开放':'');o.disabled=i>unlocked();$('mission').append(o)});$('mission').value=db.pick;let i=db.pick;$('missionText').textContent=modes[modeOf(i)]+' · '+brief[modeOf(i)]+(i>=6?'　'+shifts[i%3]:'');$('record').textContent='最佳 '+('★'.repeat(db.stars[i])+'☆'.repeat(3-db.stars[i]))+'　目标：胜利 / 亲自命中 4 次 / 自车未被击毁';let own=db.owned.includes(preview);$('deploy').textContent=own?'出动车组 ▸':'解锁 '+v[0]+' · ◈'+v[6];$('deploy').disabled=!own&&db.credits<v[6];$('resume').hidden=!db.saved;$('notice').textContent=db.saved?'有一场未完成的战斗。继续可回到原位；新出动会替换该战斗。':'V 切换追车与炮塔视角。第一关向前方右侧的仓墙开火，可击穿墙体驶入缺口。';garageArt()}
+$('mission').replaceChildren();missions.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=String(i+1).padStart(2,'0')+'　'+m+' · '+maps[i%6][0]+(i>unlocked()?'　未开放':'');o.disabled=i>unlocked();$('mission').append(o)});$('mission').value=db.pick;let i=db.pick;$('missionText').textContent=modes[modeOf(i)]+' · '+brief[modeOf(i)]+(i>=6?'　'+shifts[i%3]:'');$('record').textContent='最佳 '+('★'.repeat(db.stars[i])+'☆'.repeat(3-db.stars[i]))+'　目标：胜利 / 亲自命中 4 次 / 自车未被击毁';let own=db.owned.includes(preview);$('deploy').textContent=own?'出动车组 ▸':'解锁 '+v[0]+' · ◈'+v[6];$('deploy').disabled=!own&&db.credits<v[6];$('resume').hidden=!db.saved;$('notice').textContent=db.saved?'有一场未完成的战斗。继续可回到原位；新出动会替换该战斗。':'选择任务后出战。移动鼠标瞄准，左键单发，V 切换视角。';garageArt()}
 $('mission').onchange=e=>{db.pick=+e.target.value;store();garage()};$('deploy').onclick=()=>{if(!db.owned.includes(preview)){let cost=cars[preview][6];if(db.credits>=cost){db.credits-=cost;db.owned.push(preview);db.car=preview;store();garage()}return}if(db.saved&&!confirm('用新战斗替换未完成的战斗？'))return;launch(db.pick)};$('resume').onclick=()=>launch(db.saved.m,db.saved);
 function terrain(i){routes.clear();map=maps[i%6];grid=new Uint8Array(C*R);for(let [x,y,w,h] of map[5])for(let b=y;b<y+h;b++)for(let a=x;a<x+w;a++)grid[b*C+a]=1;ground=document.createElement('canvas');ground.width=W;ground.height=H;let g=ground.getContext('2d');rect(g,0,0,W,H,map[1]);for(let j=0;j<5000;j++){let x=hash(j+41)*W,y=hash(j+91)*H;rect(g,x,y,2+Math.floor(hash(j+2)*8),1+Math.floor(hash(j+9)*3),j%4===0?'#2b3c341e':map[2])}
 for(let y of [48,208,400]){rect(g,0,y-12,W,27,map[4]+'85');for(let x=0;x<W;x+=9){rect(g,x,y-7,5,2,'#47574524');rect(g,x+2,y+7,5,2,'#47574524')}}
@@ -270,11 +364,11 @@ function sight(a,b){if(B?.steel)return canSee(a,b);let n=Math.ceil(dist(a,b)/9);
 const routes=new Map();function flow(x,y){let key=(y>>5)*C+(x>>5);if(routes.has(key))return routes.get(key);let m=new Int16Array(C*R).fill(-1),k=(y>>5)*C+(x>>5),q=[k];m[k]=0;for(let i=0;i<q.length;i++){let a=q[i];for(let b of adj(a)){if(grid[b]||m[b]>=0)continue;m[b]=m[a]+1;q.push(b)}}routes.set(key,m);return m}
 function adj(a){let x=a%C;return [x>0?a-1:-1,x<C-1?a+1:-1,a-C,a+C].filter(k=>k>=0&&k<C*R)}
 const flagA={x:80,y:208},flagB={x:688,y:208},flagM={x:400,y:208};
-function goal(team){return B.rule===1?flagM:B.rule===2?flagA:team===0?flagB:flagA}
+function goal(team){if(B?.campaign)return missionGoal(team);return B.rule===1?flagM:B.rule===2?flagA:team===0?flagB:flagA}
 function mk(id,team,type,i){let v=cars[type],p=id===0,bonus=p?db.mods:[0,0,0],scale=team?(i===0?.77:.87+i*.024):1;
 let hp=Math.round(v[2]*(1+bonus[0]*.12)*scale);return {id,team,type,x:team?W-50:50,y:80+(id%5)*68,body:team?Math.PI:0,aim:team?Math.PI:0,hp,max:hp,speed:v[3]*(1+bonus[1]*.07)*(p?1:.83),damage:v[4]*scale,delay:v[5],reload:.45+id*.07,skill:0,buff:0,guard:0,ai:0,wx:null,wy:null,tf:0}}
-function launch(m,snap){C=24;R=14;W=C*T;H=R*T;terrain(m);let squad=5;B=snap?JSON.parse(JSON.stringify(snap)):{m,rule:modeOf(m),clock:modeOf(m)===2?105:180,elapsed:0,units:[],bullets:[],control:0,cap:[0,0],hits:0,damage:0,kills:0,losses:0,order:0,toast:'',toastTime:0};if(!snap){for(let t=0;t<2;t++)for(let j=0;j<squad;j++){let id=t*squad+j,k=id===0?db.car:(j+m+t*2)%Math.min(6,3+Math.floor(m/2));let u=mk(id,t,k,m);u.delay=cars[k][5]*(id===0?1-db.mods[2]*.07:1.25);B.units.push(u)}}B.walls??={};for(let k in B.walls)if(B.walls[k]===0)grid[k]=0;first=(B.camera??Number(!!B.first))===1;mode='battle';paused=false;trigger=false;pointer=null;keys.clear();trace=[];sparks=[];saveT=0;$('garage').hidden=true;$('battle').hidden=false;$('veil').hidden=true;$('sector').textContent=maps[m%6][0]+' / '+modes[B.rule];note(brief[B.rule],5);checkpoint();hud();draw()}
-function checkpoint(){if(steelRequest||B?.steel)return;if(B&&mode==='battle'){db.saved=JSON.parse(JSON.stringify(B));store()}}
+function launchBase(m,snap){C=24;R=14;W=C*T;H=R*T;terrain(m);let squad=5;B=snap?JSON.parse(JSON.stringify(snap)):{m,rule:modeOf(m),clock:modeOf(m)===2?105:180,elapsed:0,units:[],bullets:[],control:0,cap:[0,0],hits:0,damage:0,kills:0,losses:0,order:0,toast:'',toastTime:0};if(!snap){for(let t=0;t<2;t++)for(let j=0;j<squad;j++){let id=t*squad+j,k=id===0?db.car:(j+m+t*2)%Math.min(6,3+Math.floor(m/2));let u=mk(id,t,k,m);u.delay=cars[k][5]*(id===0?1-db.mods[2]*.07:1.25);B.units.push(u)}}B.walls??={};for(let k in B.walls)if(B.walls[k]===0)grid[k]=0;first=(B.camera??Number(!!B.first))===1;mode='battle';paused=false;trigger=false;pointer=null;keys.clear();trace=[];sparks=[];saveT=0;$('garage').hidden=true;$('battle').hidden=false;$('veil').hidden=true;$('sector').textContent=maps[m%6][0]+' / '+modes[B.rule];note(brief[B.rule],5);checkpoint();hud();draw()}
+function checkpoint(){if(steelRequest||(B?.steel&&!B.campaign))return;if(B&&mode==='battle'){db.saved=JSON.parse(JSON.stringify(B));store()}}
 function player(){return B.units[B.control]}
 function note(s,t=2.5){B.toast=s;B.toastTime=t}
 function move(u,dx,dy,dt){let mag=Math.hypot(dx,dy);if(!mag)return;let s=u.speed*(u.buff>0&&u.type===1?1.8:1)*dt/mag;let a=clamp(u.x+dx*s,12,W-12),b=clamp(u.y+dy*s,12,H-12);if(clear(a,u.y))u.x=a;if(clear(u.x,b))u.y=b;u.body=Math.atan2(dy,dx)}
@@ -282,8 +376,8 @@ function nearest(u){let best=null,d=Infinity;for(let v of B.units){if(v.hp<=0||v
 function fire(u){if(u.reload>0||u.hp<=0)return;u.reload=u.delay*(u.buff>0&&u.type===3?.48:1);let a=u.aim;B.bullets.push({x:u.x+Math.cos(a)*10,y:u.y+Math.sin(a)*10,vx:Math.cos(a)*270,vy:Math.sin(a)*270,life:1.25,d:u.damage,id:u.id,team:u.team,k:u.type});u.tf=.1;if(u.id===B.control)beep(155,.09,'sawtooth')}
 function burst(x,y,col,n=8){for(let i=0;i<n;i++){let a=Math.random()*6.28,v=15+Math.random()*42;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.25+Math.random()*.25,col})}}
 function hurt(u,d,source){if(u.hp<=0)return;d*=u.guard>0?.3:1;if(source===B.control)B.damage+=Math.min(d,u.hp);u.hp=Math.max(0,u.hp-d);burst(u.x,u.y,u.team?'#f6c39a':'#ccf3d0',4);if(u.hp===0){burst(u.x,u.y,'#ffcf7d',18);if(source===B.control)B.kills++;if(u.id===B.control){B.losses++;let ally=B.units.find(a=>a.team===0&&a.hp>0);if(ally){B.control=ally.id;note('座车退场，已接管队友「'+cars[ally.type][0]+'」。',4)}}}}
-function skill(){if(B?.steel)return;if(!B||mode!=='battle'||paused)return;let u=player();if(u.skill>0||u.hp<=0)return;u.skill=15;if(u.type===0){u.hp=Math.min(u.max,u.hp+40);u.reload=0}else if(u.type===1||u.type===3)u.buff=4;else if(u.type===2)u.guard=4;else if(u.type===4){for(let v of B.units)if(v.team===u.team&&v.hp>0&&dist(v,u)<130)v.hp=Math.min(v.max,v.hp+48)}else{for(let v of B.units)if(v.team!==u.team&&v.hp>0&&dist(v,u)<120)hurt(v,42,u.id)}burst(u.x,u.y,'#c6ffd5',20);beep(560,.18);note(cars[u.type][8]+'已启动')}
-function order(){if(B?.steel)return;if(!B||paused||mode!=='battle')return;B.order=1-B.order;for(let u of B.units)u.ai=0;note(B.order?'队友集合，跟随你的座车。':'队友自主推进任务目标。')}
+function skill(){if(B?.steel&&!B.campaign)return;if(!B||mode!=='battle'||paused)return;let u=player();if(u.skill>0||u.hp<=0)return;u.skill=15;if(u.type===0){u.hp=Math.min(u.max,u.hp+40);u.reload=0}else if(u.type===1||u.type===3)u.buff=4;else if(u.type===2)u.guard=4;else if(u.type===4){for(let v of B.units)if(v.team===u.team&&v.hp>0&&dist(v,u)<130)v.hp=Math.min(v.max,v.hp+48)}else{for(let v of B.units)if(v.team!==u.team&&v.hp>0&&dist(v,u)<120)hurt(v,42,u.id)}burst(u.x,u.y,'#c6ffd5',20);beep(560,.18);note(cars[u.type][8]+'已启动')}
+function order(){if(B?.steel&&!B.campaign)return;if(!B||paused||mode!=='battle')return;B.order=1-B.order;for(let u of B.units)u.ai=0;note(B.order?'队友集合，跟随你的座车。':'队友自主推进任务目标。')}
 function bot(u,dt){let target=nearest(u),d=target?dist(u,target):Infinity;if(target&&d<230){u.aim=Math.atan2(target.y-u.y,target.x-u.x);fire(u)}if(d<142&&!(u.team===0&&B.order&&dist(u,player())>110))return;
 let dest=u.team===0&&B.order?player():goal(u.team);
 if(B.rule===2&&u.team===0&&!B.order)dest=B.units.filter(v=>v.team===1&&v.hp>0).sort((a,b)=>dist(a,flagA)-dist(b,flagA))[0]||flagA;
@@ -301,12 +395,46 @@ for(let f of sparks){f.x+=f.vx*dt;f.y+=f.vy*dt;f.t-=dt}sparks=sparks.filter(f=>f
 let allies=B.units.some(u=>!u.team&&u.hp>0),foes=B.units.some(u=>u.team&&u.hp>0);if(!allies||!foes)finish(allies&&!foes,'一方车组已全部退场');else if(B.clock<=0)finish(B.rule===2,B.rule===2?'港区守卫时间达成':'时限已到，未完成夺点');else cap(dt);if(Math.floor(B.elapsed*8)!==Math.floor((B.elapsed-dt)*8))hud();saveT+=dt;if(saveT>2){saveT=0;checkpoint()}}
 function ring(g,x,y,r,col,w=1,start=0,end=2*Math.PI){g.beginPath();g.arc(x,y,r,start,end);g.lineWidth=w;g.strokeStyle=col;g.stroke()}
 let first=false;function draw(){renderBattle()}
-function hud(){if(!B)return;if(B.steel){let u=player();$('teams').textContent=[0,1].map(t=>B.units.filter(v=>v.team===t&&v.hp).length).join(' : ');$('timer').textContent=Math.ceil(B.clock)+' 秒';$('vitals').textContent='耐久 '+Math.ceil(u.hp)+' / '+u.max+' · '+(u.reload>0?'装填 '+u.reload.toFixed(1)+' 秒':'主炮就绪');$('loadbar').value=1-u.reload/u.delay;$('chargebar').value=1-B.charges[slot(u)]/90;$('coreBtn').textContent=u.prep>0?'准备中…':'R 星核 '+B.reserve[slot(u)]+'/2 · '+Math.ceil(B.charges[slot(u)])+'s';$('feed').textContent=B.toastTime>0?B.toast:'控制中线 '+B.points.join(' : ');return}let u=player();$('teams').textContent='我方 '+B.units.filter(a=>!a.team&&a.hp>0).length+'　/　对方 '+B.units.filter(a=>a.team&&a.hp>0).length;let t=Math.max(0,Math.ceil(B.clock));$('timer').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('vitals').textContent=cars[u.type][0]+'　耐久 '+Math.ceil(u.hp)+' / '+u.max+'　·　'+(u.reload>.05?'装填 '+u.reload.toFixed(1)+'s':'星弹就绪');$('ability').textContent='E　'+cars[u.type][8]+(u.skill>0?' '+Math.ceil(u.skill)+'s':'');$('ability').disabled=u.skill>0||paused||mode!=='battle';$('order').textContent='Q　'+(B.order?'队友跟随':'队友推进');$('pause').disabled=mode!=='battle';$('feed').textContent=B.toastTime>0?B.toast:'同步进度　我方 '+Math.floor(B.cap[0])+'%　对方 '+Math.floor(B.cap[1])+'%';$('wallet').textContent='合金 ◈ '+db.credits}
+function hud(){if(!B)return;if(B.steel){let u=player();$('teams').textContent=[0,1].map(t=>B.units.filter(v=>v.team===t&&v.hp).length).join(' : ');$('timer').textContent=Math.ceil(B.clock)+' 秒';$('vitals').textContent='耐久 '+Math.ceil(u.hp)+' / '+u.max+' · '+(u.reload>0?'装填 '+u.reload.toFixed(1)+' 秒':'主炮就绪');$('loadbar').value=1-u.reload/u.delay;$('chargebar').value=1-B.charges[slot(u)]/90;$('coreBtn').textContent=u.prep>0?'准备中…':'R 星核 '+B.reserve[slot(u)]+'/2 · '+Math.ceil(B.charges[slot(u)])+'s';$('feed').textContent=B.toastTime>0?B.toast:B.campaign?objectiveStatus():'控制中线 '+B.points.join(' : ');if(B.campaign){$('ability').disabled=u.skill>0;$('ability').textContent='E '+cars[u.type][8]+(u.skill>0?' '+Math.ceil(u.skill)+'s':'');$('order').textContent=B.order?'Q 跟随':'Q 推进';$('pause').disabled=false}return}let u=player();$('teams').textContent='我方 '+B.units.filter(a=>!a.team&&a.hp>0).length+'　/　对方 '+B.units.filter(a=>a.team&&a.hp>0).length;let t=Math.max(0,Math.ceil(B.clock));$('timer').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('vitals').textContent=cars[u.type][0]+'　耐久 '+Math.ceil(u.hp)+' / '+u.max+'　·　'+(u.reload>.05?'装填 '+u.reload.toFixed(1)+'s':'星弹就绪');$('ability').textContent='E　'+cars[u.type][8]+(u.skill>0?' '+Math.ceil(u.skill)+'s':'');$('ability').disabled=u.skill>0||paused||mode!=='battle';$('order').textContent='Q　'+(B.order?'队友跟随':'队友推进');$('pause').disabled=mode!=='battle';$('feed').textContent=B.toastTime>0?B.toast:'同步进度　我方 '+Math.floor(B.cap[0])+'%　对方 '+Math.floor(B.cap[1])+'%';$('wallet').textContent='合金 ◈ '+db.credits}
 function modal(title,body,actions){$('vt').textContent=title;$('vb').textContent=body;$('options').replaceChildren();for(let [label,fn] of actions)$('options').append(btn(label,fn));$('veil').hidden=false}
-function pause(){if(mode!=='battle')return;paused=!paused;trigger=false;keys.clear();if(paused){checkpoint();modal('战场暂停',brief[B.rule],[['继续战斗',pause],[B?.steel?'结束试验并回车库':'保存并回车库',()=>{checkpoint();preview=db.car;garage()}]])}else $('veil').hidden=true;hud()}
+function pause(){if(mode!=='battle')return;paused=!paused;trigger=false;keys.clear();if(paused){checkpoint();modal('战场暂停',brief[B.rule],[['继续战斗',pause],[B?.steel&&!B.campaign?'结束试验并回车库':'保存并回车库',()=>{checkpoint();preview=db.car;garage()}]])}else $('veil').hidden=true;hud()}
 $('pause').onclick=pause;$('order').onclick=order;$('ability').onclick=skill;$('sound').onclick=()=>{ac??=new AudioContext();ac.resume();audio=!audio;$('sound').textContent='音效 '+(audio?'开':'关');beep(460)};
 function view(){if(!B)return;B.camera=((B.camera??Number(first))+1)%3;first=B.camera===1;B.first=first;draw();checkpoint()}$('view').onclick=view;
-let dragX=null;$('field').onpointerdown=e=>{if(paused||mode!=='battle')return;dragX=e.clientX;if(B.steel)pointer={x:e.clientX,y:e.clientY,moved:false};trigger=true;$('field').setPointerCapture(e.pointerId)};$('field').onpointermove=e=>{if(dragX===null||!trigger||paused)return;if(B.steel){if(pointer&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>3)pointer.moved=true;player().want+=(e.clientX-dragX)*.008;player().pitch=clamp(player().pitch-(e.movementY||0)*.003,-.4,.4)}else player().aim+=(e.clientX-dragX)*.008;dragX=e.clientX};$('field').onpointerup=()=>{if(B?.steel&&pointer&&!pointer.moved)shotTap=true;dragX=null;trigger=false;pointer=null};$('field').onpointercancel=()=>{dragX=null;trigger=false;pointer=null};
+const field=$('field');
+let touchAim=null;
+function canAim(){return mode==='battle'&&!paused&&B}
+function look(dx,dy){
+ const u=player();
+ if(B.steel){u.want+=dx*.008;u.pitch=clamp(u.pitch-dy*.003,-.4,.4)}
+ else u.aim+=dx*.008;
+}
+field.onpointermove=e=>{
+ if(!canAim())return;
+ if(e.pointerType==='mouse'){look(e.movementX||0,e.movementY||0);return}
+ if(touchAim?.id!==e.pointerId)return;
+ look(e.clientX-touchAim.x,e.clientY-touchAim.y);
+ touchAim.x=e.clientX;touchAim.y=e.clientY;
+ if(Math.hypot(e.clientX-touchAim.startX,e.clientY-touchAim.startY)>3)touchAim.dragged=true;
+};
+field.onpointerdown=e=>{
+ if(!canAim()||e.button!==0)return;
+ if(e.pointerType==='mouse'){
+  if(B.steel)shotTap=true;else trigger=true;
+  field.setPointerCapture(e.pointerId);
+ }else{
+  touchAim={id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,dragged:false};
+  field.setPointerCapture(e.pointerId);
+  if(!B.steel)trigger=true;
+ }
+};
+field.onpointerup=e=>{
+ if(touchAim?.id===e.pointerId){
+  if(canAim()&&B.steel&&!touchAim.dragged)shotTap=true;
+  touchAim=null;
+ }
+ trigger=false;
+};
+field.onpointercancel=()=>{touchAim=null;trigger=false};
 for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{e.preventDefault();keys.add(b.dataset.key);if(B?.steel&&b.dataset.key===' ')shotTap=true;b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)}
 document.addEventListener('keydown',e=>{if(mode!=='battle')return;let k=e.key.toLowerCase();if(k==='p'||k==='escape'){if(!e.repeat)pause();return}if(paused)return;if([' ','arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault();keys.add(k);if(!e.repeat){if(B.steel&&k===' ')shotTap=true;if(B.steel&&k==='r')prepareCore(player());if(k==='v')view();if(k==='e')skill();if(k==='q')order()}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{if(mode==='battle'&&!paused)pause()});window.addEventListener('pagehide',checkpoint);
 
