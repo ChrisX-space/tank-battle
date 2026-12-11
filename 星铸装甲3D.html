@@ -123,6 +123,19 @@ function tank(v,u,time){
 }
 function renderGarage(){if(!bay){bay=viewport('hangar',0x31463a);let el=$('hangar');el.style.touchAction='none';el.onpointerdown=e=>{firstDrag=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(firstDrag!==null){spin+=(e.clientX-firstDrag)*.012;firstDrag=e.clientX}};el.onpointerup=el.onpointercancel=()=>firstDrag=null}
  frame(bay);light(bay,0,0);part(bay,0,0,-2,75,4,54,'#536054');for(let i=-3;i<=3;i++)part(bay,i*8,24,.2,4,.5,2,'#dcba73');tank(bay,{type:preview,x:0,y:0,hp:1,body:0,aim:-.12},0);let t=spin+performance.now()*.00009;bay.cam.position.set(Math.cos(t)*43,23,Math.sin(t)*43);bay.cam.lookAt(0,6,0);paint(bay,bay.cam)}
+function drawSteelReticle(g,u,cam){
+ const x=g.canvas.width/2,y=g.canvas.height/2;
+ const focal=y/Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+ const gap=4+focal*Math.tan(shotSpread(u)/2);
+ g.save();g.lineCap='round';g.beginPath();
+ for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){
+  g.moveTo(x+dx*gap,y+dy*gap);
+  g.lineTo(x+dx*(gap+6),y+dy*(gap+6));
+ }
+ g.strokeStyle='#283028';g.lineWidth=3.5;g.stroke();
+ g.strokeStyle='#fff4cd';g.lineWidth=1.5;g.stroke();
+ g.fillStyle='#fff4cd';g.fillRect(x-1,y-1,2,2);g.restore();
+}
 function renderBattle(){world??=viewport('field',0xc5c7b7);let v=world;frame(v);let u=player(),a=u.aim,cs=Math.cos(a),sn=Math.sin(a),zone=B.m%6;light(v,u.x,u.y);v.scene.fog??=new THREE.FogExp2(0xc5c7b7,.0017);
  part(v,W/2,H/2,-5,3400,3,3400,map[1]);for(let k=0;k<40;k++){let angle=k*Math.PI/20;part(v,W/2+920*Math.cos(angle),H/2+800*Math.sin(angle),-10,230,100+100*hash(k+6),210,'#83958a',angle,'cone')}
  if(B.steel)basinMesh(v);else{if(steelTerrain)steelTerrain.visible=false;part(v,W/2,H/2,-1,W,2,H,map[1])}for(let y of B.steel?[]:[48,208,400])part(v,W/2,y,.05,W,.15,25,map[4]);
@@ -139,7 +152,7 @@ function renderBattle(){world??=viewport('field',0xc5c7b7);let v=world;frame(v);
  if(B.steel){if(top){cam.zoom=.4;cam.updateProjectionMatrix()}else{cam.position.y+=groundZ(u.x,u.y);cam.lookAt(u.x+cs*160,groundZ(u.x,u.y)+11+160*Math.tan(u.pitch),u.y+sn*160)}}else if(top){cam.zoom=1;cam.updateProjectionMatrix()}if(!top&&u.tf>0)cam.position.y+=Math.sin(u.tf*120)*u.tf*4;paint(v,cam);let g=$('overlay3').getContext('2d');g.clearRect(0,0,W,H);
  if($('quality').selectedIndex>=2&&$('bloom').checked){g.save();g.globalCompositeOperation='lighter';for(let b of B.bullets){if(!sight(u,b))continue;point3.set(b.x,10,b.y).project(cam);if(Math.abs(point3.z)>1)continue;let x=(1+point3.x)*W/2,y=(1-point3.y)*H/2;let halo=g.createRadialGradient(x,y,0,x,y,7);halo.addColorStop(0,'#ffcb7899');halo.addColorStop(1,'#ffcb7800');g.fillStyle=halo;g.fillRect(x-7,y-7,14,14)}g.restore()}
  for(let t of B.units){if(!t.hp||t===u||!sight(u,t))continue;point3.set(t.x,19+(B.steel?groundZ(t.x,t.y):0),t.y).project(cam);if(Math.abs(point3.z)>=1)continue;let x=(point3.x+1)*384,y=(1-point3.y)*224;rect(g,x-15,y,30,4,'#273839');rect(g,x-14,y+1,28*t.hp/t.max,2,t.team?'#ffa684':'#aaf4d0')}
- if(!top)ring(g,384,224,8,'#fff8d8',1.5);rect(g,16,405,160,29,'#21372edc');rect(g,22,427,147*u.hp/u.max,4,'#a8d4a8');g.fillStyle='#fff0cb';g.font='bold 12px monospace';g.fillText(cars[u.type][0]+'  '+Math.ceil(u.hp)+' / '+u.max,22,421)}
+ if(!top){if(B.steel)drawSteelReticle(g,u,cam);else ring(g,384,224,8,'#fff8d8',1.5)}rect(g,16,405,160,29,'#21372edc');rect(g,22,427,147*u.hp/u.max,4,'#a8d4a8');g.fillStyle='#fff0cb';g.font='bold 12px monospace';g.fillText(cars[u.type][0]+'  '+Math.ceil(u.hp)+' / '+u.max,22,421)}
 
 // Arcade test-range rules. Distances use game units and all timers use seconds.
 const STEEL={duration:270,speed:.65,reverse:.45,accel:17,brake:32,hull:1.05,turret:1.45,reload:[3.8,2.5,6.5,2,3.6,5.7],damage:[47,38,65,36,46,58],range:[330,265,390,275,315,375],charge:90,bonus:8,stock:2,searchThrottle:.55,prep:.85,mult:4.5,armor:[.65,1,1.5],shell:310,spread:.055,settle:1.1,lanes:[180,377,570,765,955]};
@@ -156,7 +169,8 @@ function startSteel(type=preview){steelRequest=true;launch(0);steelRequest=false
 function driveSteel(u,throttle,turn,dt){u.body+=turn*STEEL.hull*dt*Math.sqrt(u.speed/45);let slope=grade(u.x,u.y,u.body),v=u.speed*(throttle<0?STEEL.reverse:1)*throttle/(1+2*Math.max(0,slope*Math.sign(throttle)));u.velocity=approach(u.velocity,v,(throttle?STEEL.accel:STEEL.brake)*dt);let x=u.x+Math.cos(u.body)*u.velocity*dt,y=u.y+Math.sin(u.body)*u.velocity*dt;if(clear(x,y)){u.x=x;u.y=y}else u.velocity=0;u.stable=approach(u.stable,Math.abs(u.velocity)<2?1:0,dt/STEEL.settle)}
 function visibleTarget(u){let best=null,d=Infinity;for(let v of B.units)if(v.hp>0&&v.team!==u.team&&dist(u,v)<d&&canSee(u,v)){best=v;d=dist(u,v)}return best}
 function slot(u){return u.id===B.control?10:u.id}
-function fireSteel(u,core=false){if(u.reload>0||u.prep>0)return;u.reload=u.delay;u.tf=.13;u.exposed=4;let a=u.aim+(Math.random()-.5)*STEEL.spread*(1-u.stable),d=u.damage*(core?STEEL.mult:1);B.bullets.push({x:u.x+12*Math.cos(a),y:u.y+12*Math.sin(a),z:groundZ(u.x,u.y)+11,vx:Math.cos(a)*STEEL.shell,vy:Math.sin(a)*STEEL.shell,vz:Math.tan(u.pitch)*STEEL.shell,life:2.2,id:u.id,team:u.team,slot:slot(u),k:u.type,d,core});B.stats.shots++;if(core){B.reserve[slot(u)]--;B.charges[slot(u)]=90;B.stats.core++;if(u===player())B.stats.playerCore=(B.stats.playerCore||0)+1;plume(u.x,u.y,12,'#f9d289','fire',7)}if(u.id===B.control||dist(u,player())<300)beep(core?60:95,core?.42:.24,'sawtooth')}
+function shotSpread(u){return STEEL.spread*(1-u.stable)}
+function fireSteel(u,core=false){if(u.reload>0||u.prep>0)return;u.reload=u.delay;u.tf=.13;u.exposed=4;let a=u.aim+(Math.random()-.5)*shotSpread(u),d=u.damage*(core?STEEL.mult:1);B.bullets.push({x:u.x+12*Math.cos(a),y:u.y+12*Math.sin(a),z:groundZ(u.x,u.y)+11,vx:Math.cos(a)*STEEL.shell,vy:Math.sin(a)*STEEL.shell,vz:Math.tan(u.pitch)*STEEL.shell,life:2.2,id:u.id,team:u.team,slot:slot(u),k:u.type,d,core});B.stats.shots++;if(core){B.reserve[slot(u)]--;B.charges[slot(u)]=90;B.stats.core++;if(u===player())B.stats.playerCore=(B.stats.playerCore||0)+1;plume(u.x,u.y,12,'#f9d289','fire',7)}if(u.id===B.control||dist(u,player())<300)beep(core?60:95,core?.42:.24,'sawtooth')}
 function prepareCore(u){if((headless||u!==player()||!assist)&&u.reload<=0&&u.prep<=0&&B.reserve[slot(u)]>0&&B.charges[slot(u)]<=0){u.prep=STEEL.prep;return true}return false}
 function steelImpact(b,u){let a=Math.abs(angleDiff(u.body,Math.atan2(-b.vy,-b.vx))),front=a<.83,rear=a>2.28;
  let ric=!b.core&&front&&a>.66&&Math.random()<.26,blocked=!b.core&&u.type===2&&front&&Math.random()<.12;
